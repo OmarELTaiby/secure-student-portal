@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+  <title>Secure Student Portal</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">🎓 Student Portal</div>
+    <% if (user) { %>
+      <div class="nav-links">
+        <span>👤 <%= user.username %> (<%= user.role %>)</span>
+        <form action="/logout" method="POST" style="display:inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+          <button type="submit" class="btn-logout">Logout</button>
+        </form>
+      </div>
+    <% } %>
+  </nav>
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>

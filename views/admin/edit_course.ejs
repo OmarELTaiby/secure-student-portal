@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Edit Course</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h2>✏️ Edit Course</h2>
+    <form action="/admin/courses/edit/<%= course.id %>" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <label>Title</label>
+      <input type="text" name="title" value="<%= course.title %>" required/>
+      <label>Instructor</label>
+      <input type="text" name="instructor" value="<%= course.instructor %>" required/>
+      <label>Description</label>
+      <textarea name="description"><%= course.description %></textarea>
+      <button type="submit" class="btn-primary">Save Changes</button>
+      <a href="/admin/dashboard">Cancel</a>
+    </form>
+  </div>
+</main>
+</body>
+</html>

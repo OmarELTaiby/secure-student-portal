@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Register — Secure Student Portal</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="auth-container">
+  <h2>📝 Register</h2>
+  <% if (errors.length > 0) { %>
+    <div class="alert alert-error">
+      <% errors.forEach(e => { %><p><%= e.msg %></p><% }) %>
+    </div>
+  <% } %>
+  <form action="/register" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+    <label>Username</label>
+    <input type="text" name="username" required minlength="3" maxlength="20"/>
+    <label>Email</label>
+    <input type="email" name="email" required/>
+    <label>Password</label>
+    <input type="password" name="password" required/>
+    <small>Min 8 chars, 1 uppercase, 1 number, 1 special character (!@#$%^&*)</small>
+    <label>Confirm Password</label>
+    <input type="password" name="confirmPassword" required/>
+    <button type="submit" class="btn-primary">Register</button>
+  </form>
+  <p>Already have an account? <a href="/login">Login</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Login — Secure Student Portal</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="auth-container">
+  <h2>🔐 Login</h2>
+  <% if (errors.length > 0) { %>
+    <div class="alert alert-error">
+      <% errors.forEach(e => { %><p><%= e.msg %></p><% }) %>
+    </div>
+  <% } %>
+  <form action="/login" method="POST">
+    <!-- CSRF Token -->
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+    <label>Username</label>
+    <input type="text" name="username" required autocomplete="username"/>
+    <label>Password</label>
+    <input type="password" name="password" required autocomplete="current-password"/>
+    <button type="submit" class="btn-primary">Login</button>
+  </form>
+  <p>Don't have an account? <a href="/register">Register</a></p>
+</div>
+</body>
+</html>

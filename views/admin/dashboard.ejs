@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">🎓 Admin Panel</div>
+  <div class="nav-links">
+    <span>👤 <%= user.username %> (admin)</span>
+    <form action="/logout" method="POST" style="display:inline">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <button type="submit" class="btn-logout">Logout</button>
+    </form>
+  </div>
+</nav>
+<main>
+  <h2>Admin Dashboard</h2>
+
+  <!-- Add Course -->
+  <section class="card">
+    <h3>➕ Add New Course</h3>
+    <form action="/admin/courses/add" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <input type="text" name="title" placeholder="Course Title" required/>
+      <input type="text" name="instructor" placeholder="Instructor Name" required/>
+      <textarea name="description" placeholder="Description"></textarea>
+      <button type="submit" class="btn-primary">Add Course</button>
+    </form>
+  </section>
+
+  <!-- Courses List -->
+  <section class="card">
+    <h3>📚 All Courses</h3>
+    <table>
+      <thead><tr><th>Title</th><th>Instructor</th><th>Action</th></tr></thead>
+      <tbody>
+        <% courses.forEach(c => { %>
+          <tr>
+            <td><%= c.title %></td>
+            <td><%= c.instructor %></td>
+            <td>
+              <form action="/admin/courses/delete" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+                <input type="hidden" name="course_id" value="<%= c.id %>"/>
+                <button class="btn-danger">Delete</button>
+              </form>
+            </td>
+            <td>
+  <a href="/admin/courses/edit/<%= c.id %>" class="btn-primary">Edit</a>
+  <form action="/admin/courses/delete" method="POST" style="display:inline">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+    <input type="hidden" name="course_id" value="<%= c.id %>"/>
+    <button class="btn-danger">Delete</button>
+  </form>
+</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Students List -->
+  <section class="card">
+    <h3>👥 Registered Students</h3>
+    <table>
+      <thead><tr><th>Username</th><th>Email</th><th>Joined</th><th>Action</th></tr></thead>
+      <tbody>
+        <% students.forEach(s => { %>
+          <tr>
+            <td><%= s.username %></td>
+            <td><%= s.email %></td>
+            <td><%= s.created_at %></td>
+            <td>
+              <form action="/admin/users/delete" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+                <input type="hidden" name="user_id" value="<%= s.id %>"/>
+                <button class="btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Audit Logs -->
+  <section class="card">
+    <h3>🪵 Audit Log (Last 100 actions)</h3>
+    <table>
+      <thead><tr><th>User</th><th>Action</th><th>IP</th><th>Time</th></tr></thead>
+      <tbody>
+        <% logs.forEach(l => { %>
+          <tr>
+            <td><%= l.username || 'N/A' %></td>
+            <td><%= l.action %></td>
+            <td><%= l.ip %></td>
+            <td><%= l.timestamp %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>
